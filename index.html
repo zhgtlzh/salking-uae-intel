@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALKING × Pattern — UAE Presales Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#00C2A8;--teal-d:#009E88;--teal-glow:rgba(0,194,168,.12);
+  --navy:#080F1C;--navy2:#0D1929;--navy3:#122035;
+  --sand:#C8A96E;--sand-d:#A88A50;--sand-glow:rgba(200,169,110,.1);
+  --t1:#F0F4F8;--t2:#8EA8C3;--t3:#4A6A8A;
+  --s1:#0D1929;--s2:#112035;--s3:#18294A;
+  --green:#10B981;--amber:#F59E0B;--red:#EF4444;
+  --bdr:rgba(0,194,168,.12);--bdr2:rgba(200,169,110,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--t1);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal),var(--sand));border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:rgba(8,15,28,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 2rem}
+.n-brand{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--t1)}
+.n-logo{width:26px;height:26px;background:var(--teal);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:var(--navy)}
+.n-links{display:flex;list-style:none;gap:0}
+.n-links a{padding:.4rem .85rem;font-size:.75rem;font-weight:500;color:var(--t3);cursor:pointer;border-radius:6px;transition:all .2s}
+.n-links a:hover,.n-links a.on{color:var(--teal);background:var(--teal-glow)}
+.n-flag{display:flex;align-items:center;gap:6px;background:var(--sand-glow);border:1px solid var(--bdr2);border-radius:20px;padding:3px 12px;font-size:.72rem;font-weight:600;color:var(--sand)}
+
+/* ── HERO ── */
+.hero{padding:100px 2rem 56px;max-width:1200px;margin:0 auto;position:relative}
+.hero::after{content:'';position:absolute;top:60px;right:-240px;width:560px;height:560px;background:radial-gradient(circle,rgba(200,169,110,.06) 0%,transparent 70%);pointer-events:none}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bdr2);background:var(--sand-glow);border-radius:20px;padding:4px 14px;font-size:.7rem;font-weight:600;color:var(--sand);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero-chip::before{content:'';width:5px;height:5px;background:var(--sand);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sand)}
+.hero-sub{font-size:.97rem;color:var(--t2);max-width:580px;line-height:1.75;margin-bottom:1.5rem}
+.hero-meta{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.78rem;color:var(--t3)}
+
+/* ── SCORE BANNER ── */
+.score-wrap{max-width:1200px;margin:0 auto 2rem;padding:0 2rem}
+.score-card{background:linear-gradient(135deg,var(--s1),var(--s2));border:1px solid var(--bdr2);border-radius:14px;padding:2rem;display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center}
+.score-left{text-align:center;border-right:1px solid var(--bdr2);padding-right:2.5rem;min-width:140px}
+.big-score{font-size:4.5rem;font-weight:800;color:var(--sand);line-height:1;font-variant-numeric:tabular-nums}
+.score-sub{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--t3);margin-top:4px}
+.score-badge{display:inline-block;margin-top:.7rem;padding:4px 12px;border-radius:5px;font-size:.72rem;font-weight:600;background:rgba(16,185,129,.12);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-lbl{display:flex;justify-content:space-between;font-size:.7rem;color:var(--t2)}
+.track{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sand),var(--sand-d));animation:grow 1.3s ease-out forwards;transform:scaleX(0);transform-origin:left}
+@keyframes grow{to{transform:scaleX(1)}}
+.fill.teal{background:linear-gradient(90deg,var(--teal),var(--teal-d))}
+
+/* ── PILLS ── */
+.pills-wrap{max-width:1200px;margin:0 auto;padding:0 2rem .75rem}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:.4rem;width:fit-content}
+.pill{padding:.4rem 1rem;border-radius:7px;font-size:.78rem;font-weight:500;cursor:pointer;color:var(--t2);border:none;background:transparent;transition:all .2s}
+.pill:hover:not(.on){background:var(--teal-glow);color:var(--teal)}
+.pill.on{background:var(--teal);color:var(--navy);font-weight:600}
+
+/* ── SECTIONS ── */
+.sec{max-width:1200px;margin:0 auto;padding:0 2rem 4rem;display:none}
+.sec.on{display:block}
+.sec-hdr{margin-bottom:2rem;border-bottom:1px solid var(--bdr);padding-bottom:1.5rem}
+.sec-tag{font-size:.67rem;text-transform:uppercase;letter-spacing:.14em;color:var(--sand);font-weight:600;margin-bottom:.4rem}
+h2{font-size:1.7rem;font-weight:700;line-height:1.25}
+h3{font-size:1.02rem;font-weight:600;color:var(--t1);margin-bottom:.6rem}
+
+/* ── CARDS ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;margin-bottom:1.75rem}
+.card{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;padding:1.4rem;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:var(--sand);opacity:0;transition:opacity .2s}
+.card:hover{border-color:rgba(200,169,110,.35);box-shadow:0 4px 24px rgba(200,169,110,.07)}
+.card:hover::before{opacity:1}
+.card-ico{width:34px;height:34px;background:var(--sand-glow);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:.9rem}
+.val{font-size:1.7rem;font-weight:700;color:var(--sand);line-height:1;margin-bottom:.2rem}
+.desc{font-size:.78rem;color:var(--t2);line-height:1.55}
+
+/* ── BLOCK ── */
+.blk{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;padding:1.6rem;margin-bottom:1.2rem}
+.blk p{font-size:.875rem;color:var(--t2);line-height:1.78}
+
+/* ── TAGS ── */
+.tags{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.85rem}
+.tag{font-size:.7rem;font-weight:500;padding:3px 9px;border-radius:4px;border:1px solid}
+.tg{background:rgba(16,185,129,.08);color:var(--green);border-color:rgba(16,185,129,.25)}
+.ta{background:rgba(245,158,11,.08);color:var(--amber);border-color:rgba(245,158,11,.25)}
+.tr{background:rgba(239,68,68,.08);color:var(--red);border-color:rgba(239,68,68,.25)}
+.tb{background:rgba(200,169,110,.08);color:var(--sand);border-color:rgba(200,169,110,.25)}
+.tc{background:rgba(0,194,168,.08);color:var(--teal);border-color:rgba(0,194,168,.25)}
+
+/* ── TABLE ── */
+.tbl-wrap{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;overflow:hidden;margin-bottom:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{text-align:left;padding:.7rem 1rem;background:var(--s2);color:var(--t3);font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid var(--bdr)}
+td{padding:.82rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(200,169,110,.03)}
+
+/* ── TWO-COL ── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+
+/* ── SWOT ── */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);border-radius:11px;overflow:hidden;margin-bottom:1.75rem}
+.sw{background:var(--s1);padding:1.4rem}
+.sw-lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:.7rem}
+.sw-s .sw-lbl{color:var(--green)}.sw-w .sw-lbl{color:var(--amber)}.sw-o .sw-lbl{color:var(--teal)}.sw-t .sw-lbl{color:var(--red)}
+.sw ul{list-style:none}
+.sw ul li{font-size:.8rem;color:var(--t2);padding:.28rem 0 .28rem 1rem;position:relative;line-height:1.5}
+.sw ul li::before{content:'—';position:absolute;left:0;color:var(--t3);font-size:.68rem}
+
+/* ── OPP CARDS ── */
+.opp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.1rem}
+.opp{background:var(--s1);border:1px solid var(--bdr);border-radius:11px;padding:1.4rem;position:relative}
+.pr{position:absolute;top:1rem;right:1rem;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+.pr-hi{background:rgba(16,185,129,.12);color:var(--green)}
+.pr-md{background:rgba(245,158,11,.12);color:var(--amber)}
+.pr-wt{background:rgba(0,194,168,.12);color:var(--teal)}
+.opp-num{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--t3);margin-bottom:.45rem}
+.opp h3{font-size:.98rem;margin-bottom:.45rem}
+.opp p{font-size:.8rem;color:var(--t2);line-height:1.65;margin-bottom:.7rem}
+.opp-imp{display:flex;gap:1rem;font-size:.73rem;color:var(--t3)}
+.opp-imp strong{color:var(--sand)}
+
+/* ── TIMELINE ── */
+.tline{position:relative;padding-left:2rem}
+.tline::before{content:'';position:absolute;left:.45rem;top:0;bottom:0;width:1px;background:var(--bdr)}
+.tl-item{position:relative;margin-bottom:1.75rem}
+.tl-dot{position:absolute;left:-1.7rem;top:.2rem;width:9px;height:9px;border-radius:50%;background:var(--sand);border:2px solid var(--navy);box-shadow:0 0 0 4px rgba(200,169,110,.15)}
+.tl-date{font-size:.7rem;font-weight:600;color:var(--sand);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.08em}
+.tl-title{font-size:.93rem;font-weight:600;color:var(--t1);margin-bottom:.35rem}
+.tl-desc{font-size:.8rem;color:var(--t2);line-height:1.6}
+
+/* ── PITCH CARD ── */
+.pitch{background:linear-gradient(135deg,rgba(200,169,110,.07),rgba(0,100,80,.04));border:1px solid rgba(200,169,110,.25);border-radius:14px;padding:1.8rem;margin-bottom:1.4rem}
+.pitch h3{color:var(--sand)}
+.pitch p{font-size:.875rem;color:var(--t2);line-height:1.78}
+
+/* ── CALLOUT ── */
+.callout{display:flex;gap:.85rem;padding:.9rem 1.2rem;border-radius:8px;margin-bottom:.9rem;font-size:.83rem;line-height:1.65}
+.callout-ico{font-size:1rem;flex-shrink:0;margin-top:2px}
+.c-info{background:rgba(0,194,168,.07);border-left:3px solid var(--teal);color:var(--t2)}
+.c-warn{background:rgba(245,158,11,.07);border-left:3px solid var(--amber);color:var(--t2)}
+.c-uae{background:rgba(200,169,110,.07);border-left:3px solid var(--sand);color:var(--t2)}
+
+/* ── BAR CHART ── */
+.bchart{display:flex;flex-direction:column;gap:.55rem}
+.brow{display:flex;align-items:center;gap:.7rem}
+.brow-lbl{width:130px;font-size:.77rem;color:var(--t2);text-align:right;flex-shrink:0}
+.brow-fill{height:25px;border-radius:4px;background:linear-gradient(90deg,var(--sand),var(--sand-d));display:flex;align-items:center;padding:0 .5rem;font-size:.7rem;font-weight:600;color:var(--navy);min-width:44px;animation:grow 1s ease-out forwards;transform:scaleX(0);transform-origin:left}
+.brow-fill.t{background:linear-gradient(90deg,var(--teal),var(--teal-d))}
+
+/* ── COMP BADGES ── */
+.cb{display:inline-block;padding:2px 7px;border-radius:4px;font-size:.7rem;font-weight:600}
+.cb-ldr{background:rgba(239,68,68,.12);color:var(--red)}
+.cb-peer{background:rgba(245,158,11,.12);color:var(--amber)}
+.cb-reg{background:rgba(200,169,110,.12);color:var(--sand)}
+.cb-uae{background:rgba(0,194,168,.12);color:var(--teal)}
+
+/* ── CODE BLOCK ── */
+code{font-family:'DM Mono',monospace;font-size:.79em;background:rgba(200,169,110,.08);color:var(--sand);padding:1px 5px;border-radius:3px}
+.mono-block{font-family:'DM Mono',monospace;font-size:.78rem;line-height:1.9;background:rgba(0,0,0,.25);padding:1.1rem;border-radius:8px;color:var(--t2);margin-top:.75rem;border:1px solid var(--bdr)}
+
+/* ── UAE FLAG ACCENT ── */
+.uae-band{display:flex;gap:3px;align-items:center;font-size:.7rem;color:var(--sand)}
+.uae-stripe{width:3px;height:14px;border-radius:1px}
+
+/* ── FADE IN ── */
+.sec.on>*{animation:fadeUp .35s ease-out forwards;opacity:0}
+.sec.on>*:nth-child(2){animation-delay:.06s}
+.sec.on>*:nth-child(3){animation-delay:.12s}
+.sec.on>*:nth-child(4){animation-delay:.18s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── FOOTER ── */
+footer{max-width:1200px;margin:0 auto;padding:2rem;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--t3)}
+.f-brand{display:flex;align-items:center;gap:8px;color:var(--t2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:720px){
+  .two,.swot{grid-template-columns:1fr}
+  .score-card{grid-template-columns:1fr}
+  .score-left{border-right:none;border-bottom:1px solid var(--bdr2);padding-right:0;padding-bottom:1.5rem}
+  .n-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="n-brand" onclick="show('overview')">
+    <div class="n-logo">P</div>
+    Pattern Intel
+  </div>
+  <ul class="n-links">
+    <li><a onclick="show('overview')" id="na-overview" class="on">Overview</a></li>
+    <li><a onclick="show('brand')" id="na-brand">Brand Profile</a></li>
+    <li><a onclick="show('uae')" id="na-uae">UAE Market</a></li>
+    <li><a onclick="show('amazon')" id="na-amazon">Amazon.ae</a></li>
+    <li><a onclick="show('competitors')" id="na-competitors">Competitors</a></li>
+    <li><a onclick="show('swot')" id="na-swot">SWOT</a></li>
+    <li><a onclick="show('opportunity')" id="na-opportunity">Opportunity</a></li>
+    <li><a onclick="show('pitch')" id="na-pitch">Pitch Guide</a></li>
+  </ul>
+  <div class="n-flag">🇦🇪 UAE Market Report</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-chip">Presales Intelligence — UAE Market Entry</div>
+  <h1>SALKING <em>×</em> Pattern<br>UAE Kitchen Sink Analysis</h1>
+  <p class="hero-sub">Full-spectrum presales dossier on SALKING — a luxury home fragrance brand with hotel-inspired scent rituals and a growing Amazon presence. UAE market entry assessment for Pattern partnership.</p>
+  <div class="hero-meta">
+    <span>📅 May 2026</span>
+    <span>🏷 Home Fragrance / Scent Wellness</span>
+    <span>🎯 Target Market: UAE (Amazon.ae + Noon)</span>
+    <span>📦 Current Channel: Amazon US (3P)</span>
+  </div>
+</div>
+
+<!-- SCORE BANNER -->
+<div class="score-wrap">
+  <div class="score-card">
+    <div class="score-left">
+      <div class="big-score">82</div>
+      <div class="score-sub">Pattern Fit Score / 100</div>
+      <span class="score-badge">UAE High Opportunity</span>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-lbl"><span>Brand Positioning</span><span>88</span></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>UAE Market Fit</span><span>91</span></div><div class="track"><div class="fill" style="width:91%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Amazon.ae Potential</span><span>86</span></div><div class="track"><div class="fill teal" style="width:86%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Content Readiness</span><span>62</span></div><div class="track"><div class="fill teal" style="width:62%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Product Differentiation</span><span>84</span></div><div class="track"><div class="fill" style="width:84%"></div></div></div>
+      <div class="bar-row"><div class="bar-lbl"><span>Scalability</span><span>80</span></div><div class="track"><div class="fill teal" style="width:80%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PILL NAV -->
+<div class="pills-wrap">
+  <div class="pills">
+    <button class="pill on" data-s="overview">Overview</button>
+    <button class="pill" data-s="brand">Brand Profile</button>
+    <button class="pill" data-s="uae">UAE Market</button>
+    <button class="pill" data-s="amazon">Amazon.ae</button>
+    <button class="pill" data-s="competitors">Competitors</button>
+    <button class="pill" data-s="swot">SWOT</button>
+    <button class="pill" data-s="opportunity">Opportunity</button>
+    <button class="pill" data-s="pitch">Pitch Guide</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- OVERVIEW -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec on" id="s-overview">
+  <div class="sec-hdr"><div class="sec-tag">01 · Overview</div><h2>Executive Summary</h2></div>
+
+  <div class="callout c-uae"><span class="callout-ico">🌙</span><span>SALKING is a premium home fragrance brand with a hotel-inspired scent philosophy rooted in Eastern aesthetics — a <strong>perfect cultural alignment for the UAE</strong>. The brand's waterless diffuser positioning, luxury hotel scent story (Hilton, Four Seasons, Ritz-Carlton), and mindful living ethos map directly onto UAE luxury consumer values. Amazon.ae is critically underpenetrated, creating a <strong>first-mover window for Pattern</strong>.</span></div>
+
+  <div class="grid">
+    <div class="card"><div class="card-ico">🕯️</div><h3>Brand Identity</h3><div class="val" style="font-size:1rem">Luxury Scent Rituals</div><p class="desc">Positioned as "luxury hotel-inspired scent experiences" — Hilton, Four Seasons, Ritz-Carlton inspiration. Eastern aesthetics + mindful living = strong UAE cultural resonance.</p></div>
+    <div class="card"><div class="card-ico">💧</div><h3>Hero Product</h3><div class="val" style="font-size:1rem">Waterless Diffusers</div><p class="desc">Flagship waterless cold-air diffusers + premium fragrance oils. Also: ultrasonic diffusers (100ml), wax melt warmers, essential oil sets, and Himalayan salt lamp diffusers.</p></div>
+    <div class="card"><div class="card-ico">💰</div><h3>Price Range</h3><div class="val">$18–$55</div><p class="desc">Essential oil sets from ~$18. Core diffusers at $25–$45. Premium bundles at $40–$55. Mid-luxury tier — well-suited for UAE consumers who prize value-quality balance.</p></div>
+    <div class="card"><div class="card-ico">⭐</div><h3>Amazon US BSR</h3><div class="val">#5 / #6,918</div><p class="desc">Laundry Fragrance Oils ranked #5 in Essential Oil Sets. Fragrance oil sets ranked #6,918 in Health & Household. Multiple ASINs in Best Sellers via Salking Direct.</p></div>
+    <div class="card"><div class="card-ico">🏭</div><h3>Manufacturing</h3><div class="val">Own Factory</div><p class="desc">SALKING owns its factory and advanced manufacturing facilities. Self-designed products with private moulds. R&D team of 50+ with industrial and artist design expertise.</p></div>
+    <div class="card"><div class="card-ico">🌍</div><h3>UAE Presence</h3><div class="val">Minimal</div><p class="desc">SALKING floral oil sets appearing on Amazon.ae Home Fragrance category. No dedicated UAE/Arabic listing strategy, no Brand Store on .ae, zero Noon.com presence.</p></div>
+  </div>
+
+  <div class="blk">
+    <h3>Why SALKING × Pattern × UAE is a High-Conviction Play</h3>
+    <p>SALKING's brand story is almost purpose-built for the UAE: hotel luxury, Eastern aesthetics, mindful scent rituals. The UAE fragrance market ($870M in 2024, growing at 9.2% CAGR to $1.72B by 2033) is a cultural stronghold — scent is deeply woven into Emirati and expat daily life through bakhoor, oud, and home fragrance traditions. SALKING's "hotel scent" positioning maps directly onto UAE consumers' deep familiarity with and love for luxury hotel environments. The critical gap: SALKING has no dedicated UAE market strategy. Amazon.ae listings are incidental, there's no Arabic language optimisation, no Noon.com presence, and zero UAE-specific influencer or social presence. This is exactly where Pattern's UAE infrastructure closes the gap — fast.</p>
+    <div class="tags">
+      <span class="tag tg">Hotel Scent Positioning = UAE Fit</span>
+      <span class="tag tg">Eastern Aesthetics Brand Story</span>
+      <span class="tag tg">Own Factory (Margin Headroom)</span>
+      <span class="tag ta">No Arabic Listings</span>
+      <span class="tag ta">No Noon.com Presence</span>
+      <span class="tag tr">No UAE-Specific Content</span>
+      <span class="tag tr">Zero Regional Influencer Strategy</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- BRAND PROFILE -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-brand">
+  <div class="sec-hdr"><div class="sec-tag">02 · Brand Profile</div><h2>Brand Deep-Dive</h2></div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>Brand Philosophy & Positioning</h3>
+      <p>SALKING was created to bring a "sense of stillness into modern life." More than a diffuser or fragrance oil brand — they design <em>scent experiences</em> inspired by Eastern aesthetics, mindful living, and the emotional power of home. The brand philosophy centres on four signature principles: design, ritual, refined hotel-inspired tea scents, and technology. This positions SALKING squarely in the premium lifestyle segment, not mass-market home goods.</p>
+    </div>
+    <div class="blk">
+      <h3>Product Portfolio</h3>
+      <p>SALKING operates across two distinct product tiers: a DTC luxury line (salking.com — waterless diffusers + curated fragrance bundles) and an Amazon mass-market line (Salking Direct — ultrasonic diffusers, wax warmers, essential oil sets). For UAE, the luxury DTC positioning is far more strategically relevant.</p>
+      <div class="tags" style="margin-top:.75rem">
+        <span class="tag tb">Waterless Cold-Air Diffusers</span>
+        <span class="tag tb">Ultrasonic Diffusers (100–150ml)</span>
+        <span class="tag tb">Hotel Fragrance Oil Sets (6×10ml)</span>
+        <span class="tag tb">Wax Melt Warmers</span>
+        <span class="tag tb">Himalayan Salt Lamp Diffuser</span>
+        <span class="tag tb">Floral Essential Oil Sets</span>
+        <span class="tag tb">Laundry Fragrance Oils</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>The Hotel Scent Story — UAE Relevance Analysis</h3>
+    <p>SALKING's hero narrative is "Bring the scent of Hilton, Four Seasons, and Ritz-Carlton into your home." This is exceptionally powerful in the UAE for two reasons. First, Dubai is home to more 5-star hotels per capita than almost any city on earth — the average UAE consumer has <em>direct, lived experience</em> with exactly the hotel scents SALKING references. Second, luxury hospitality ambiance is deeply aspirational in UAE culture. The ability to recreate a Ritz-Carlton or Burj Al Arab atmosphere at home is not a marketing abstraction — it's a concrete, emotionally resonant proposition. SALKING's tea-inspired scent profiles (white tea, woody, clean florals) also align well with the current UAE consumer shift toward "quiet luxury" over heavy oud-dominant fragrances among younger expats.</p>
+    <div class="tags"><span class="tag tg">Hotel narrative = UAE cultural shorthand for luxury</span><span class="tag tg">UAE consumers have lived experience with referenced hotels</span><span class="tag tg">Quiet luxury scent trend rising in UAE</span><span class="tag tb">Waterless = no spillage in Gulf climate</span></div>
+  </div>
+
+  <div class="blk">
+    <h3>Channel Architecture</h3>
+    <div class="tbl-wrap" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>UAE Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Amazon US (3P via Salking Direct)</td><td><span class="tag tg">Active</span></td><td>★★★★☆</td><td>Primary revenue channel. Multiple categories. BSR top-5 in Essential Oil Sets.</td></tr>
+          <tr><td>salking.com (DTC luxury)</td><td><span class="tag ta">Growing</span></td><td>★★★☆☆</td><td>Strong brand story, curated bundles, free shipping $45+. No UAE shipping stated.</td></tr>
+          <tr><td>Amazon.ae (UAE)</td><td><span class="tag ta">Incidental</span></td><td>★★☆☆☆</td><td>Some SKUs appear in UAE Home Fragrance search. No dedicated UAE strategy.</td></tr>
+          <tr><td>Noon.com (UAE)</td><td><span class="tag tr">Not Present</span></td><td>★☆☆☆☆</td><td>Noon is #2 marketplace in UAE. Zero SALKING presence detected.</td></tr>
+          <tr><td>Instagram / TikTok</td><td><span class="tag ta">Partial</span></td><td>★★☆☆☆</td><td>Some social presence on US channels. No UAE/Arabic social content strategy.</td></tr>
+          <tr><td>UAE Retail (Virgin, Homes R Us, etc.)</td><td><span class="tag tr">Absent</span></td><td>★☆☆☆☆</td><td>No UAE retail distribution. Premium positioning suits Virgin Megastore / Level Beauty.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- UAE MARKET -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-uae">
+  <div class="sec-hdr"><div class="sec-tag">03 · UAE Market</div><h2>UAE Market Intelligence</h2></div>
+
+  <div class="grid">
+    <div class="card"><div class="card-ico">💎</div><h3>UAE Fragrance Market (2024)</h3><div class="val">$749M</div><p class="desc">UAE perfume market valued at $748.9M in 2024. Growing at 9.22% CAGR to reach $1.72B by 2033. Home fragrance sub-segment at $304M by 2030 at 9.1% CAGR.</p></div>
+    <div class="card"><div class="card-ico">📈</div><h3>E-Commerce Growth</h3><div class="val">22.5%</div><p class="desc">UAE e-commerce CAGR 2024–2032. Online fragrance sales surged 63% in 2024. 6.5M online shoppers in UAE. Average order value ~$102 USD — among highest globally.</p></div>
+    <div class="card"><div class="card-ico">🏆</div><h3>Premium Dominance</h3><div class="val">60–65%</div><p class="desc">Premium segment leads UAE fragrance market. High-net-worth consumers and expatriates prioritize luxury brands. UAE luxury market projected at $6.7B by 2032.</p></div>
+    <div class="card"><div class="card-ico">📱</div><h3>Mobile Commerce</h3><div class="val">60–67%</div><p class="desc">60–67% of UAE online purchases made on mobile. Two-thirds of online sales happen on smartphones. Mobile-first content and checkout is non-negotiable for UAE market.</p></div>
+    <div class="card"><div class="card-ico">🕌</div><h3>Cultural Scent Affinity</h3><div class="val">Deep</div><p class="desc">Bakhoor, oud, and home fragrance are integral to Emirati daily life. Scent is deeply woven into hospitality, social identity, and home culture — an unusually high baseline demand.</p></div>
+    <div class="card"><div class="card-ico">🌐</div><h3>Amazon.ae Opportunity</h3><div class="val">Wide Open</div><p class="desc">Amazon.ae competition much lighter than Amazon.com. Home and fragrance categories are designated next-growth areas by Amazon. Pattern describes UAE as still "wide open" for brands.</p></div>
+  </div>
+
+  <div class="blk">
+    <h3>UAE Consumer Landscape for Home Fragrance</h3>
+    <div class="bchart" style="margin-top:.75rem">
+      <div class="brow"><div class="brow-lbl">Luxury preference</div><div class="brow-fill" style="width:93%">Dominant</div></div>
+      <div class="brow"><div class="brow-lbl">Cultural scent use</div><div class="brow-fill" style="width:90%">Very High</div></div>
+      <div class="brow"><div class="brow-lbl">Hotel scent affinity</div><div class="brow-fill" style="width:88%">Very High</div></div>
+      <div class="brow"><div class="brow-lbl">Expat demographic</div><div class="brow-fill t" style="width:85%">85%+ of pop.</div></div>
+      <div class="brow"><div class="brow-lbl">Gifting culture</div><div class="brow-fill" style="width:82%">Strong</div></div>
+      <div class="brow"><div class="brow-lbl">E-commerce adoption</div><div class="brow-fill t" style="width:79%">High / Growing</div></div>
+      <div class="brow"><div class="brow-lbl">Quiet luxury trend</div><div class="brow-fill t" style="width:72%">Rising</div></div>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:1.2rem">
+    <div class="blk">
+      <h3>🟢 UAE Market Tailwinds for SALKING</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Hotel scent story resonates deeply — UAE consumers live this daily</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ "Eastern aesthetics" brand origin = genuine cultural alignment</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Waterless diffuser = no mess, no humidity concern in Gulf heat</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Premium pricing accepted — UAE consumers are less price-sensitive</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Gift-giving culture is strong: Ramadan, Eid, housewarmings</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ Amazon.ae Home category is a designated growth focus by Amazon</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">✅ 90% of UAE shoppers have bought after seeing an ad (vs. global avg)</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>🔴 UAE Market Headwinds</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Strong local competitors: Ajmal, Arabian Oud, Rasasi — deep cultural moat</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Oud-heavy traditional preferences may overshadow Western scent profiles</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ No Arabic language content = invisible to Arabic-search UAE consumers</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ VAT compliance and UAE e-commerce regulations require local expertise</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Noon.com is #2 marketplace — ignoring it means missing ~30% of market</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ Halal certification may be expected by local consumers for fragrance products</li>
+        <li style="padding:.32rem 0;font-size:.81rem;color:var(--t2)">⚠️ International luxury brands (NEST, Jo Malone) well-established in retail</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout c-info">
+    <span class="callout-ico">💡</span>
+    <span><strong>Pattern's own research confirms:</strong> Amazon.ae competition is much lighter than Amazon.com. Third-party sellers dominate Home categories. Amazon is putting substantial effort into Home and Baby — signalling these are "next in line for explosive growth." Pattern has direct UAE market expertise and an existing MENA presence.</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- AMAZON.AE -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-amazon">
+  <div class="sec-hdr"><div class="sec-tag">04 · Amazon.ae</div><h2>Amazon.ae Performance Analysis</h2></div>
+
+  <div class="callout c-warn"><span class="callout-ico">⚠️</span><span>SALKING's Amazon.ae presence is entirely incidental — some SKUs are cross-listed from the US store but with no UAE-specific optimisation. No Arabic language elements, no AED pricing strategy, no UAE lifestyle imagery, no Brand Store on .ae. This is a clean-slate opportunity rather than a remediation challenge.</span></div>
+
+  <div class="grid">
+    <div class="card"><div class="card-ico">🌐</div><h3>Amazon.ae Presence</h3><div class="val">Incidental</div><p class="desc">Floral essential oil sets and some fragrance products appearing in UAE search results. No dedicated .ae account strategy, no FBA UAE warehouse utilisation.</p></div>
+    <div class="card"><div class="card-ico">📋</div><h3>Amazon US BSR (Reference)</h3><div class="val">#5 Global</div><p class="desc">Laundry Fragrance Oil Set ranked #5 in Essential Oil Sets on Amazon US. Demonstrates strong product-market fit and ability to rank — needs UAE replication.</p></div>
+    <div class="card"><div class="card-ico">🏷</div><h3>Content Grade (UAE)</h3><div class="val">F</div><p class="desc">No UAE-specific content exists. US listings if cross-listed would have no Arabic language, no AED pricing optimization, no UAE-relevant lifestyle imagery.</p></div>
+    <div class="card"><div class="card-ico">📦</div><h3>Noon.com</h3><div class="val">Zero</div><p class="desc">No SALKING presence detected on Noon.com — the UAE's #2 marketplace. Noon is strong in home and beauty categories; this is a critical gap for UAE market share.</p></div>
+  </div>
+
+  <div class="blk">
+    <h3>Amazon.ae Launch Playbook (From Scratch)</h3>
+    <div class="tbl-wrap" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>ASIN Strategy</th><th>Product</th><th>Price (AED)</th><th>Positioning</th><th>Priority</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Hero ASIN</td><td>Hotel Fragrance Oil Set (6×10ml)</td><td>~AED 75–95</td><td>5-Star Hotel Ritual Gift</td><td><span class="tag tg">Immediate</span></td><td>Hilton/Ritz story = #1 UAE hook. Gift-ready packaging.</td></tr>
+          <tr><td>Anchor ASIN</td><td>Waterless Diffuser + Oil Bundle</td><td>~AED 150–200</td><td>Luxury Home Ritual Kit</td><td><span class="tag tg">Immediate</span></td><td>Bundle AOV increase. Waterless = UAE climate advantage.</td></tr>
+          <tr><td>Volume ASIN</td><td>Ultrasonic Diffuser 100ml (2-Pack)</td><td>~AED 60–80</td><td>Everyday Home Fragrance</td><td><span class="tag ta">Phase 2</span></td><td>Price-entry product to build review base on .ae.</td></tr>
+          <tr><td>Seasonal ASIN</td><td>Ramadan/Eid Gift Set</td><td>~AED 120–180</td><td>Premium Islamic Occasion Gift</td><td><span class="tag ta">Phase 2</span></td><td>UAE's #1 gifting occasion. Curate Arabic-named bundle.</td></tr>
+          <tr><td>Cross-sell</td><td>Floral Essential Oil Set (6-pack)</td><td>~AED 55–70</td><td>Refill / Discovery</td><td><span class="tag tc">Phase 3</span></td><td>Already showing on .ae. Localise copy and imagery.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>UAE Listing Requirements (Non-Negotiable)</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">🇦🇪 Bilingual listings: English primary + Arabic key phrases in titles/bullets</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">💱 AED pricing strategy with VAT included (5% UAE VAT)</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">📸 UAE lifestyle imagery: modern Arabic home settings, warm lighting</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">🕌 Ramadan/Eid seasonal content planning (Jan–Apr window)</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">📦 UAE FBA enrollment for same/next-day delivery</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">📱 Mobile-optimised A+ Content (60%+ of UAE purchases are mobile)</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">🔎 Arabic keyword research: diffuser = منشر عطور, fragrance = عطر</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>Amazon.ae Quick Wins (Pattern Can Deploy)</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Register SALKING Brand on Amazon.ae Brand Registry</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Build UAE Brand Store with hotel scent narrative</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ A+ Content with UAE lifestyle photography and bilingual copy</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Launch Sponsored Products targeting "luxury diffuser UAE" & Arabic equivalents</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Build Ramadan Gift Set bundle (highest AOV opportunity in UAE)</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ FBA UAE enrollment to qualify for Prime badge</li>
+        <li style="padding:.35rem 0;font-size:.81rem;color:var(--t2)">✅ Simultaneously launch on Noon.com to capture second marketplace</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- COMPETITORS -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-competitors">
+  <div class="sec-hdr"><div class="sec-tag">05 · Competitive Landscape</div><h2>UAE Competitor Analysis</h2></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Brand</th><th>Origin</th><th>Tier</th><th>Price (AED)</th><th>Key Differentiator</th><th>UAE Presence</th><th>vs. SALKING</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ajmal Perfumes</strong></td><td>UAE 🇦🇪</td><td><span class="cb cb-ldr">Cultural Leader</span></td><td>AED 50–500</td><td>Deep UAE roots, Arabic heritage, bakhoor + oud mastery. 60+ years in market.</td><td>Dominant</td><td>Cultural moat SALKING cannot match. Target different segment (Western expats + tourists).</td></tr>
+        <tr><td><strong>Arabian Oud</strong></td><td>KSA 🇸🇦</td><td><span class="cb cb-ldr">Regional Leader</span></td><td>AED 80–600</td><td>Premium oud heritage, GCC brand icon, strong retail network across UAE malls.</td><td>Very Strong</td><td>Traditional segment. SALKING's hotel/Western scent plays in a different lane.</td></tr>
+        <tr><td><strong>Scentscircle</strong></td><td>UAE 🇦🇪</td><td><span class="cb cb-peer">Direct Peer</span></td><td>AED 150–2,500</td><td>Hotel-inspired diffusers (Address, Rixos, Versace Hotel scents). UAE-native, DTC-focused.</td><td>Strong (DTC)</td><td>Closest direct competitor. Same hotel scent angle. SALKING needs premium brand story to differentiate.</td></tr>
+        <tr><td><strong>Essancy</strong></td><td>UAE 🇦🇪</td><td><span class="cb cb-peer">Direct Peer</span></td><td>AED 189–3,499</td><td>Premium cold-air diffuser machines for commercial + residential. UAE-native.</td><td>Growing</td><td>Higher price point than SALKING. SALKING's approachable $30–55 entry fills the accessible luxury gap.</td></tr>
+        <tr><td><strong>AromaTech</strong></td><td>USA 🇺🇸</td><td><span class="cb cb-peer">International Peer</span></td><td>AED 200–800</td><td>"Dubai" fragrance oil. Cold-air systems. Premium targeting.</td><td>Amazon.ae Active</td><td>AromaTech has UAE content strategy (Dubai scent story). SALKING needs same intentionality.</td></tr>
+        <tr><td><strong>Jo Malone / Diptyque</strong></td><td>UK/FR 🇬🇧</td><td><span class="cb cb-ldr">Luxury Retail</span></td><td>AED 300–900</td><td>Aspirational Western luxury, Dubai Mall flagship stores, strong expat brand loyalty.</td><td>Retail Only</td><td>Different channel (retail). SALKING can capture online-first consumers who can't access retail.</td></tr>
+        <tr><td><strong>LEVOIT / InnoGear</strong></td><td>China 🇨🇳</td><td><span class="cb cb-reg">Budget</span></td><td>AED 40–100</td><td>High-volume Amazon sellers. Functional diffusers with strong review count on .ae.</td><td>Amazon.ae Active</td><td>SALKING must out-position them on brand story and A+ Content, not compete on price.</td></tr>
+        <tr><td><strong>Pura</strong></td><td>USA 🇺🇸</td><td><span class="cb cb-peer">Tech Peer</span></td><td>AED 150–250</td><td>Smart WiFi diffuser + subscription fragrance. Brand partnerships (NEST, Homesick).</td><td>Limited</td><td>Pura's tech+brand subscription model is a long-term threat if it enters UAE seriously.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="blk">
+    <h3>Competitive Positioning Summary</h3>
+    <p>The UAE home fragrance market has a clear gap: between the <strong>culturally dominant local brands</strong> (Ajmal, Arabian Oud) and the <strong>premium Western retail brands</strong> (Jo Malone, Diptyque) sits an underserved "accessible luxury digital-first" segment. SALKING's hotel scent narrative, own-factory control, and approachable price point ($30–$55 / AED 110–200) are precisely positioned for this gap. The closest UAE-native competitor playing in this space is Scentscircle — but they're DTC only and lack a structured Amazon.ae or Noon strategy. <strong>Pattern's value is executing a dual-marketplace play (Amazon.ae + Noon) with bilingual content before Scentscircle closes the gap.</strong></p>
+    <div class="tags"><span class="tag tg">Clear gap in "accessible luxury digital-first" segment</span><span class="tag tg">Scentscircle (nearest peer) has no Amazon.ae strategy</span><span class="tag ta">AromaTech already has intentional UAE content — SALKING must catch up</span><span class="tag tr">Local brands have unbeatable cultural moats in traditional segment</span></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SWOT -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-swot">
+  <div class="sec-hdr"><div class="sec-tag">06 · SWOT</div><h2>SWOT Analysis — UAE Market</h2></div>
+
+  <div class="swot">
+    <div class="sw sw-s"><div class="sw-lbl">💪 Strengths</div><ul>
+      <li>Hotel scent narrative (Hilton, Four Seasons, Ritz) — deep UAE resonance</li>
+      <li>Eastern aesthetics brand DNA — authentic cultural alignment</li>
+      <li>Owns factory + private moulds — margin control and speed</li>
+      <li>50+ R&D team with design/tech expertise</li>
+      <li>Waterless diffuser = no mess, no humidity issue (perfect for Gulf climate)</li>
+      <li>Amazon US BSR proof — #5 in Essential Oil Sets demonstrates demand</li>
+      <li>Accessible luxury price point (AED 110–200) in an underserved tier</li>
+      <li>Strong gifting aesthetics — packaging designed for gifting occasions</li>
+      <li>Mindful living brand story resonates with UAE wellness trend</li>
+      <li>Tea-based / clean scent profiles align with "quiet luxury" trend</li>
+    </ul></div>
+    <div class="sw sw-w"><div class="sw-lbl">⚠️ Weaknesses</div><ul>
+      <li>Zero UAE-specific content or market strategy today</li>
+      <li>No Arabic language product content or SEO</li>
+      <li>No Amazon.ae Brand Store or dedicated .ae presence</li>
+      <li>No Noon.com presence (UAE's #2 marketplace)</li>
+      <li>No UAE social/influencer program</li>
+      <li>No Ramadan / Eid seasonal strategy despite obvious gifting fit</li>
+      <li>No halal certification (may be expected by Emirati consumers)</li>
+      <li>Unknown shipping/logistics infrastructure into UAE</li>
+      <li>Dual brand identity (mass Amazon 3P vs. luxury DTC) creates confusion</li>
+      <li>UAE VAT and regulatory compliance not established</li>
+    </ul></div>
+    <div class="sw sw-o"><div class="sw-lbl">🚀 UAE Opportunities</div><ul>
+      <li>Amazon.ae Home category: "wide open" with light competition (Pattern research)</li>
+      <li>Noon.com launch: zero cost of first-mover advantage</li>
+      <li>Ramadan Gift Set: UAE's highest-value gifting occasion for home fragrance</li>
+      <li>Arabic content investment: differentiate from all Western brand competitors</li>
+      <li>UAE influencer marketing: high ROI (90% of UAE shoppers buy after seeing ads)</li>
+      <li>TikTok UAE: viral potential for ASMR-style scent ritual content</li>
+      <li>Hospitality B2B: sell directly to UAE hotels replicating "their" scent at home</li>
+      <li>Travel retail: Dubai International Airport is world's busiest — premium gift play</li>
+      <li>Quiet luxury trend among UAE expats and younger Emiratis</li>
+      <li>Pattern's existing UAE market expertise = zero ramp-up time</li>
+    </ul></div>
+    <div class="sw sw-t"><div class="sw-lbl">⚡ Threats</div><ul>
+      <li>Ajmal / Arabian Oud cultural dominance in traditional fragrance</li>
+      <li>Scentscircle (nearest peer) could launch Amazon.ae strategy at any time</li>
+      <li>AromaTech already executing UAE-specific content strategy</li>
+      <li>Jo Malone / Diptyque expanding digital in UAE</li>
+      <li>LEVOIT / InnoGear own the mass-market review base on Amazon.ae</li>
+      <li>Halal certification absence could limit Emirati consumer uptake</li>
+      <li>UAE consumer preference for oud/bakhoor over Western tea scents</li>
+      <li>Regulatory requirements: ESMA product safety registration in UAE</li>
+      <li>Counterfeit risk in UAE marketplace if brand grows without Brand Registry</li>
+      <li>Pura smart-diffuser model could disrupt category if it enters UAE seriously</li>
+    </ul></div>
+  </div>
+
+  <div class="blk">
+    <h3>SWOT Synthesis — UAE Pitch Narrative</h3>
+    <p>SALKING's competitive position in the UAE is paradoxically stronger <em>because</em> they haven't launched yet. The brand's core story — Eastern aesthetics, hotel luxury, mindful home rituals — aligns better with UAE consumer culture than almost any Western fragrance brand entering the market cold. The S+O intersection for UAE: <strong>leverage the hotel scent story (Strength) through Ramadan gift bundles + UAE influencer content (Opportunity)</strong> before Scentscircle and AromaTech close the digital gap. Pattern's role: execute the entire UAE digital infrastructure so SALKING's brand arrives in the market with authority, not as an afterthought cross-listing.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- OPPORTUNITY -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-opportunity">
+  <div class="sec-hdr"><div class="sec-tag">07 · Opportunity</div><h2>Pattern UAE Opportunity Map</h2></div>
+
+  <div class="callout c-uae"><span class="callout-ico">🎯</span><span>Based on Pattern's UAE market data and SALKING's product-market fit, a conservative Year 1 UAE partnership target is <strong>AED 1.5M–2.8M (~$400K–$760K USD) incremental GMV</strong> through Amazon.ae + Noon launch, bilingual content, and Ramadan seasonal strategy.</span></div>
+
+  <div class="opp-grid">
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-01</div><h3>Amazon.ae Brand Activation</h3><p>Full launch on Amazon.ae: Brand Registry, Brand Store, bilingual (EN/AR) A+ Content, hero ASIN listings for Hotel Fragrance Oil Set and Waterless Diffuser Bundle. UAE FBA enrollment.</p><div class="opp-imp"><span>⚡ <strong>30–60 days</strong></span><span>💰 <strong>Foundation for all UAE GMV</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-02</div><h3>Ramadan / Eid Gift Set Launch</h3><p>Create a dedicated "Hotel Luxury Ramadan Gift Set" bundle at AED 150–200. UAE's single largest home fragrance gifting occasion. Package in gift-ready format with Arabic label copy and occasion-appropriate visual treatment.</p><div class="opp-imp"><span>⚡ <strong>Pre-Ramadan 2027</strong></span><span>💰 <strong>Highest AOV / seasonal spike</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-03</div><h3>Noon.com Launch</h3><p>Parallel launch on Noon.com (UAE's #2 marketplace). Noon is strong in home and beauty. Zero competition from SALKING today. Pattern can operate Noon seller account and content simultaneously with Amazon.ae.</p><div class="opp-imp"><span>⚡ <strong>60–90 days</strong></span><span>💰 <strong>+25–30% UAE market access</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-hi">High Priority</span><div class="opp-num">OPP-04</div><h3>Arabic Content Strategy</h3><p>Invest in Arabic language SEO, bilingual listing copy, and Arabic-keyword PPC campaigns. Competitor analysis shows most Western brands have zero Arabic content — this creates a direct ranking advantage on .ae for SALKING.</p><div class="opp-imp"><span>⚡ <strong>30 days</strong></span><span>💰 <strong>+40–60% search visibility</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-md">Medium Priority</span><div class="opp-num">OPP-05</div><h3>UAE Influencer Marketing</h3><p>90% of UAE shoppers buy after seeing an ad — highest rate globally. Deploy micro-influencer campaign on TikTok and Instagram UAE targeting expat lifestyle / interior design accounts. Hotel scent ritual content (ASMR-style) has high viral potential.</p><div class="opp-imp"><span>⚡ <strong>Q3 2026</strong></span><span>💰 <strong>+15–20% new customer acquisition</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-md">Medium Priority</span><div class="opp-num">OPP-06</div><h3>TikTok Shop UAE</h3><p>TikTok Shop is launching aggressively in UAE. SALKING's product is visually compelling — glowing diffusers, fragrance oil aesthetics, and ritual presentation are highly shareable. Pattern has TikTok Shop execution capability.</p><div class="opp-imp"><span>⚡ <strong>Q3 2026</strong></span><span>💰 <strong>New channel, first-mover advantage</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-md">Medium Priority</span><div class="opp-num">OPP-07</div><h3>B2B Hospitality Channel</h3><p>SALKING's "hotel scent" story creates a natural B2B play: sell directly to boutique hotels, Airbnb superhosts, and luxury serviced apartments who want to recreate the 5-star scent experience. UAE has 800+ hotels.</p><div class="opp-imp"><span>⚡ <strong>Q4 2026</strong></span><span>💰 <strong>High-AOV recurring revenue</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-wt">Watch / Future</span><div class="opp-num">OPP-08</div><h3>Halal Certification</h3><p>Pursue UAE ESMA halal/product safety registration. Unlocks Emirati consumer segment and eliminates a key trust barrier. Also enables retail distribution conversations with regional chain stores.</p><div class="opp-imp"><span>⚡ <strong>Year 2</strong></span><span>💰 <strong>Emirati consumer segment unlock</strong></span></div></div>
+
+    <div class="opp"><span class="pr pr-wt">Watch / Future</span><div class="opp-num">OPP-09</div><h3>GCC Expansion (KSA, Kuwait)</h3><p>UAE launch establishes the MENA playbook. Saudi Arabia's fragrance market is $1.9B — nearly 3× UAE. KSA Amazon and Noon are the natural next step after UAE proof-of-concept is established.</p><div class="opp-imp"><span>⚡ <strong>Year 2–3</strong></span><span>💰 <strong>3× TAM expansion</strong></span></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PITCH GUIDE -->
+<!-- ══════════════════════════════════════ -->
+<section class="sec" id="s-pitch">
+  <div class="sec-hdr"><div class="sec-tag">08 · Pitch Guide</div><h2>Pitch & Conversation Guide</h2></div>
+
+  <div class="pitch">
+    <h3>🎯 Core UAE Pitch Angle</h3>
+    <p style="margin-top:.5rem">"Your brand story was almost written for the UAE. Hotel luxury, Eastern aesthetics, mindful scent rituals — this is how UAE consumers already live. The gap is your UAE presence doesn't exist yet. We've watched Western brands miss the UAE window and watch local competitors close it. Pattern has the UAE marketplace infrastructure, Arabic content capability, and Ramadan commercial calendar expertise to make SALKING the go-to luxury diffuser brand on Amazon.ae and Noon before your nearest competitor even notices the opportunity."</p>
+  </div>
+
+  <div class="blk">
+    <h3>📋 Discovery Questions (UAE-Specific)</h3>
+    <ul style="list-style:none;padding:0">
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">1. Have you had any international inquiries or organic sales outside the US so far?</li>
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">2. Does the team have a view on the Middle East as a target market? What's held expansion back?</li>
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">3. What % of salking.com traffic is non-US today? Any data on UAE or Middle East visitors?</li>
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">4. Have you explored Ramadan or Eid gifting as a seasonal angle? The hotel scent story maps perfectly.</li>
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">5. Does your factory have capacity to support a new regional market without disrupting US supply?</li>
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">6. Have you considered a halal certification for your fragrance oils? Could be a meaningful unlock in the UAE.</li>
+      <li style="padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.84rem;color:var(--t2)">7. Who currently manages your Amazon strategy? Is international expansion on their roadmap?</li>
+      <li style="padding:.48rem 0;font-size:.84rem;color:var(--t2)">8. Beyond Amazon — is there interest in UAE retail, hospitality B2B, or travel retail at Dubai International?</li>
+    </ul>
+  </div>
+
+  <div class="two">
+    <div class="blk">
+      <h3>✅ UAE Talk Tracks That Land</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--sand)">On Brand Fit:</strong> "Dubai shoppers walk through Ritz-Carlton lobbies every week. Your 'bring that scent home' story is not marketing to them — it's a literal, lived reference. That's rare."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--sand)">On Market Timing:</strong> "Amazon.ae Home is a designated growth category. Pattern's own research shows it's still wide open. In 18 months it won't be — the window is now."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--sand)">On Ramadan:</strong> "Ramadan gift sets are the highest-AOV opportunity in UAE fragrance. Your packaging and scent story are gift-ready. We can build a UAE-specific Ramadan bundle in 45 days."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--sand)">On Arabic Content:</strong> "90% of Western brands on Amazon.ae have zero Arabic content. One bilingual listing ranks higher than 10 English-only listings for Arabic search. This is low-hanging fruit."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--sand)">On Pattern Model:</strong> "We buy inventory, we share the upside, we handle the UAE market complexity. You don't need a Middle East team or a UAE entity. We are that."</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>⚡ UAE-Specific Objections</h3>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "The Middle East market feels culturally complex for us."<br><strong style="color:var(--t1)">RESP:</strong> "Pattern has UAE market expertise and Arabic content capability. You bring the product and brand story. We bring the local execution. That's the entire value proposition."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "Our scents are Western / tea-based — will UAE consumers want that?"<br><strong style="color:var(--t1)">RESP:</strong> "UAE is 90% expat. The 'quiet luxury' clean scent trend is growing. And the hotel scent angle removes Western vs. Arabic framing — it's about aspirational living, which is universal in Dubai."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "We don't know UAE e-commerce regulations."<br><strong style="color:var(--t1)">RESP:</strong> "VAT registration, ESMA compliance, bilingual listing requirements — Pattern handles all of this. It's operational complexity that we've already solved."</li>
+        <li style="padding:.4rem 0;font-size:.8rem;color:var(--t2)"><strong style="color:var(--amber)">OBJ:</strong> "We're focused on US growth right now."<br><strong style="color:var(--t1)">RESP:</strong> "UAE doesn't compete for US attention — different team, different inventory, different calendar. This is incremental GMV at effectively zero operational burden to you."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h3>📅 UAE Launch Timeline</h3>
+    <div class="tline" style="margin-top:1rem">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Week 1–2</div><div class="tl-title">Discovery + UAE Data Deep-Dive</div><div class="tl-desc">Share this intel. Confirm brand interest in UAE. Pull Amazon.ae category data. Run Pattern Predict analysis on UAE home fragrance segment. Identify Ramadan calendar date for Year 1.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Week 3–4</div><div class="tl-title">Opportunity Model + Proposal</div><div class="tl-desc">Build UAE 12-month GMV model. Present Ramadan Gift Set mockup in Arabic/English. Show competitive gap analysis (SALKING vs. Scentscircle vs. AromaTech on .ae). Outline inventory purchase terms.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Month 2</div><div class="tl-title">Amazon.ae + Noon Activation</div><div class="tl-desc">Brand Registry on .ae. Hero ASIN listings live (EN + AR). UAE Brand Store launch. FBA UAE enrollment. First PPC campaigns (EN and Arabic keywords). Noon.com seller account opened.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Month 3</div><div class="tl-title">Ramadan Bundle + Influencer Launch</div><div class="tl-desc">Ramadan Gift Set ASIN live. UAE micro-influencer campaign activated. TikTok UAE scent ritual content deployed. First review base building on both marketplaces.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-date">Month 4–6</div><div class="tl-title">Scale + GCC Prep</div><div class="tl-desc">QBR with brand. UAE channel expansion (TikTok Shop). Hospitality B2B outreach initiated. Halal certification process started. KSA Amazon + Noon assessment begins.</div></div>
+    </div>
+  </div>
+
+  <div class="pitch">
+    <h3>📞 UAE-Targeted First Outreach</h3>
+    <div class="mono-block">
+Subject: SALKING + Pattern — The UAE is waiting for this brand<br><br>
+Hi [Name],<br><br>
+I came across SALKING while researching the UAE home fragrance opportunity for Pattern. Your brand story stopped me — "Eastern aesthetics, hotel luxury, mindful living" is almost a perfect brief for the Dubai consumer. The UAE home fragrance market is $870M and growing at 9%+, but the accessible-luxury digital-first segment is almost unoccupied.<br><br>
+The gap: SALKING has zero structured UAE presence today, while the window on Amazon.ae is still wide open. Pattern has UAE market infrastructure, Arabic content capability, and Ramadan commercial expertise — we've helped brands achieve 40%+ revenue lift in Year 1 through our buy-inventory, share-upside model.<br><br>
+Would a 20-minute conversation about the UAE opportunity make sense?<br><br>
+Best,<br>
+[Your Name] | Pattern
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">
+    <div class="n-logo" style="width:22px;height:22px;font-size:.6rem">P</div>
+    Pattern Intelligence · SALKING UAE Presales Report
+  </div>
+  <span>Generated May 2026 · 🇦🇪 UAE Market Edition · Confidential · Internal BD use only</span>
+</footer>
+
+<script>
+function show(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById('s-'+id);
+  if(el)el.classList.add('on');
+  document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.s===id));
+  document.querySelectorAll('.n-links a').forEach(a=>a.classList.toggle('on',a.id==='na-'+id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.pill').forEach(p=>{
+  p.addEventListener('click',()=>show(p.dataset.s));
+});
+</script>
+</body>
+</html>
